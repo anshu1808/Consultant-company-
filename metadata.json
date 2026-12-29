@@ -1,6 +1,6 @@
 {
-  "name": "Kestrel Search",
-  "description": "Recruitment and executive search consultancy connecting growing companies with vetted candidates across engineering, finance, operations, and leadership.",
+  "name": "TechNiyukti",
+  "description": "IT recruitment consultancy based in Ramgarh Cantt, Jharkhand, recruiting remotely for companies in Bengaluru and across India.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

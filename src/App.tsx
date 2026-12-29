@@ -10,9 +10,9 @@ import {
   KEY_METRICS,
   MEDIA_ASSETS,
   OPEN_ROLES,
-  PLACEMENTS,
   PROCESS_STEPS,
   SERVICES,
+  SPECIALTY_AREAS,
 } from './data/consultancy';
 import {
   Department,
@@ -30,10 +30,10 @@ import {
 
 const DEPARTMENTS: Array<'All' | Department> = [
   'All',
-  'Engineering',
-  'Finance',
-  'Operations',
-  'Commercial',
+  'Software',
+  'Data & AI',
+  'Cloud & DevOps',
+  'QA & Product',
 ];
 
 const WORK_MODES: Array<'All Modes' | WorkMode> = ['All Modes', 'Hybrid', 'Remote', 'On-site'];
@@ -104,20 +104,20 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center">
                 <p className="text-sm font-medium text-slate-600 mb-4">
-                  Specialist Recruitment Consultancy · London & Bengaluru
+                  IT Recruitment Consultancy · Ramgarh Cantt, Jharkhand
                 </p>
 
                 <h1
                   className="font-display font-medium tracking-tight text-slate-900 leading-[1.08]"
                   style={{ fontSize: 'clamp(2.25rem, 4vw, 3.65rem)' }}
                 >
-                  We recruit the specialists other companies rely on
+                  We recruit IT talent for growing teams across India
                 </h1>
 
                 <p className="mt-6 text-base sm:text-[17px] leading-relaxed text-slate-600 max-w-[50ch]">
-                  Kestrel Search partners with growing businesses to source, interview, and place
-                  vetted candidates across engineering, finance, operations, and commercial
-                  leadership—delivering focused shortlists in under two weeks.
+                  TechNiyukti is an independent IT recruitment consultancy based in Ramgarh Cantt,
+                  Jharkhand, recruiting remotely for technology companies in Bengaluru and across
+                  India across software, cloud, data, and product engineering.
                 </p>
 
                 <div className="mt-9 flex flex-wrap items-center gap-6">
@@ -144,7 +144,7 @@ export default function App() {
                   <ResilientImage
                     src={MEDIA_ASSETS.heroMeeting.src}
                     alt={MEDIA_ASSETS.heroMeeting.alt}
-                    fallbackTitle="Executive consultation meeting at Kestrel Search"
+                    fallbackTitle="IT recruitment consultation at TechNiyukti"
                     priority
                     className="w-full h-full object-cover object-center"
                   />
@@ -467,18 +467,19 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. Recent Placements & Client Proof */}
-        <section id="placements" className="py-20 sm:py-24 bg-white border-t border-slate-200 scroll-mt-16">
+        {/* 5. IT Hiring Specialties */}
+        <section id="specialties" className="py-20 sm:py-24 bg-white border-t border-slate-200 scroll-mt-16">
           <div className="max-w-[1200px] mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-14">
               <div className="lg:col-span-7 space-y-3">
-                <p className="text-xs font-medium text-slate-600">Track Record</p>
+                <p className="text-xs font-medium text-slate-600">Technology Focus</p>
                 <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 leading-[1.15]">
-                  Verified hiring outcomes across technology, finance, and logistics
+                  Core IT roles we recruit for startups and technology teams
                 </h2>
                 <p className="text-[15px] leading-relaxed text-slate-600 max-w-[56ch]">
-                  Over 70% of our annual mandates come from returning founders, CTOs, and finance
-                  leaders who rely on Kestrel Search for repeat team builds.
+                  From our base in Ramgarh Cantt, Jharkhand, TechNiyukti sources and screens
+                  candidates remotely for engineering teams in Bengaluru and major tech hubs across
+                  India.
                 </p>
               </div>
               <div className="lg:col-span-5">
@@ -486,7 +487,7 @@ export default function App() {
                   <ResilientImage
                     src={MEDIA_ASSETS.placedTeam.src}
                     alt={MEDIA_ASSETS.placedTeam.alt}
-                    fallbackTitle="Placed leadership team at client office"
+                    fallbackTitle="Technology team collaborating in office corridor"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -494,29 +495,34 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {PLACEMENTS.map((proof) => (
+              {SPECIALTY_AREAS.map((area) => (
                 <article
-                  key={proof.id}
+                  key={area.id}
                   className="bg-[#fafbfc] border border-slate-200 rounded-lg p-6 sm:p-7 flex flex-col justify-between space-y-6"
                 >
                   <div className="space-y-4">
-                    <p className="text-xs text-slate-500">
-                      {proof.sector} · {proof.timeToShortlist}
-                    </p>
+                    <p className="text-xs text-slate-500">{area.category}</p>
                     <h3 className="font-display text-xl font-medium text-slate-900 leading-snug">
-                      {proof.roleFilled}
+                      {area.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-slate-700 font-medium">
-                      {proof.outcome}
+                    <p className="text-sm leading-relaxed text-slate-600">
+                      {area.description}
                     </p>
-                    <blockquote className="text-sm leading-relaxed text-slate-600 pt-2">
-                      “{proof.quote}”
-                    </blockquote>
+                    <ul className="pt-2 space-y-2 text-sm text-slate-700">
+                      {area.roles.map((roleName) => (
+                        <li key={roleName} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 w-1.5 h-1.5 rounded-full bg-[#0f4c81] shrink-0"
+                          />
+                          <span>{roleName}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   <div className="pt-4 border-t border-slate-200">
-                    <p className="text-sm font-semibold text-slate-900">{proof.authorName}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">{proof.authorRole}</p>
+                    <p className="text-xs text-slate-500">{area.hubs}</p>
                   </div>
                 </article>
               ))}

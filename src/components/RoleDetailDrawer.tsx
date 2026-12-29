@@ -225,7 +225,7 @@ export function RoleDetailDrawer({
               </div>
 
               <div className="pt-4 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
-                All candidate introductions are strictly confidential. Kestrel Search never forwards
+                All candidate introductions are strictly confidential. TechNiyukti never forwards
                 your profile to a client company without your explicit approval after our screening
                 call.
               </div>
@@ -296,7 +296,7 @@ export function RoleDetailDrawer({
                     type="tel"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+44 7700 900412"
+                    placeholder="+91 98765 43210"
                     className={`w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border rounded-md transition-colors ${
                       errors.phone ? 'border-red-500' : 'border-slate-300 focus:border-[#0f4c81]'
                     }`}
@@ -313,7 +313,7 @@ export function RoleDetailDrawer({
                     type="text"
                     value={form.location}
                     onChange={(e) => setForm({ ...form, location: e.target.value })}
-                    placeholder="London, UK"
+                    placeholder="Bengaluru, Karnataka"
                     className={`w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border rounded-md transition-colors ${
                       errors.location ? 'border-red-500' : 'border-slate-300 focus:border-[#0f4c81]'
                     }`}

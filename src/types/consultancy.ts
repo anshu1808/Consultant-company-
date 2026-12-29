@@ -1,8 +1,8 @@
-export type Department = 'Engineering' | 'Finance' | 'Operations' | 'Commercial';
+export type Department = 'Software' | 'Data & AI' | 'Cloud & DevOps' | 'QA & Product';
 
 export type WorkMode = 'Hybrid' | 'Remote' | 'On-site';
 
-export type EmploymentType = 'Permanent' | 'Contract' | 'Executive';
+export type EmploymentType = 'Permanent' | 'Contract' | 'Leadership';
 
 export type InquiryStatus = 'New' | 'In Review' | 'Shortlisted' | 'Closed';
 
@@ -43,16 +43,13 @@ export interface ProcessStep {
   description: string;
 }
 
-export interface PlacementProof {
+export interface SpecialtyArea {
   id: string;
-  roleFilled: string;
-  clientCompany: string;
-  sector: string;
-  timeToShortlist: string;
-  outcome: string;
-  quote: string;
-  authorName: string;
-  authorRole: string;
+  category: string;
+  title: string;
+  description: string;
+  roles: string[];
+  hubs: string;
 }
 
 export interface CandidateApplication {

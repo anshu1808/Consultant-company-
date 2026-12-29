@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Open Roles', href: '#roles' },
   { label: 'Process', href: '#process' },
-  { label: 'Placements', href: '#placements' },
+  { label: 'Specialties', href: '#specialties' },
 ] as const;
 
 export function Navbar({ onHireTalentClick }: NavbarProps) {
@@ -23,7 +23,7 @@ export function Navbar({ onHireTalentClick }: NavbarProps) {
           href="#top"
           className="font-display text-xl font-medium tracking-tight text-slate-900 whitespace-nowrap shrink-0"
         >
-          Kestrel Search
+          TechNiyukti
         </a>
 
         {/* Zone 2: 4 concise single-line navigation links */}

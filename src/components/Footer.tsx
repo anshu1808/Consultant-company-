@@ -1,3 +1,5 @@
+import { CONTACT_INFO } from '../data/consultancy';
+
 interface FooterProps {
   onOpenCandidateForm: () => void;
   onOpenEmployerForm: () => void;
@@ -10,11 +12,11 @@ export function Footer({ onOpenCandidateForm, onOpenEmployerForm }: FooterProps)
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
           <div className="md:col-span-5 space-y-3">
             <a href="#top" className="font-display text-xl font-medium text-slate-900 inline-block">
-              Kestrel Search
+              {CONTACT_INFO.brandName}
             </a>
-            <p className="text-sm text-slate-600 leading-relaxed max-w-[38ch]">
-              Independent recruitment and executive search consultancy helping growing companies
-              hire vetted permanent, contract, and leadership talent.
+            <p className="text-sm text-slate-600 leading-relaxed max-w-[40ch]">
+              IT recruitment consultancy based in {CONTACT_INFO.location}, recruiting remotely for
+              technology companies in Bengaluru and across India.
             </p>
           </div>
 
@@ -37,8 +39,8 @@ export function Footer({ onOpenCandidateForm, onOpenEmployerForm }: FooterProps)
                 </a>
               </li>
               <li>
-                <a href="#placements" className="hover:text-slate-900 transition-colors">
-                  Placements
+                <a href="#specialties" className="hover:text-slate-900 transition-colors">
+                  Specialties
                 </a>
               </li>
             </ul>
@@ -67,20 +69,37 @@ export function Footer({ onOpenCandidateForm, onOpenEmployerForm }: FooterProps)
               </li>
               <li>
                 <a
-                  href="mailto:hello@kestrelsearch.co"
+                  href={CONTACT_INFO.emailHref}
                   className="hover:text-slate-900 transition-colors"
                 >
-                  hello@kestrelsearch.co
+                  {CONTACT_INFO.email}
                 </a>
               </li>
-              <li className="text-slate-500">London · Bengaluru · Remote Global</li>
+              <li>
+                <a
+                  href={CONTACT_INFO.phoneHref}
+                  className="hover:text-slate-900 transition-colors tabular-nums"
+                >
+                  {CONTACT_INFO.phoneDisplay}
+                </a>{' '}
+                ·{' '}
+                <a
+                  href={CONTACT_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#0f4c81] transition-colors"
+                >
+                  WhatsApp
+                </a>
+              </li>
+              <li className="text-slate-500">{CONTACT_INFO.location}</li>
             </ul>
           </div>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Kestrel Search Ltd. All rights reserved.</p>
-          <p>Confidential search · Equal opportunity recruitment partner</p>
+          <p>© {new Date().getFullYear()} {CONTACT_INFO.brandName}. All rights reserved.</p>
+          <p>Remote IT Recruitment · Bengaluru & Pan-India</p>
         </div>
       </div>
     </footer>

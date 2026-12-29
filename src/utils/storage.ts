@@ -1,6 +1,6 @@
 import { InquiryStatus, SavedSubmission } from '../types/consultancy';
 
-const STORAGE_KEY = 'kestrel_search_submissions_v1';
+const STORAGE_KEY = 'techniyukti_submissions_v1';
 
 export function loadSubmissions(): SavedSubmission[] {
   try {
@@ -45,7 +45,7 @@ export function deleteSubmission(id: string): SavedSubmission[] {
 export function generateReferenceId(prefix: 'APP' | 'BRF'): string {
   const randomDigits = Math.floor(1000 + Math.random() * 9000);
   const year = new Date().getFullYear().toString().slice(-2);
-  return `KS-${prefix}-${year}${randomDigits}`;
+  return `TN-${prefix}-${year}${randomDigits}`;
 }
 
 export function isValidEmail(email: string): boolean {

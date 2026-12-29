@@ -13,6 +13,7 @@ import {
   isValidOptionalUrl,
   isValidPhone,
 } from '../utils/storage';
+import { CONTACT_INFO } from '../data/consultancy';
 
 interface ContactSectionProps {
   mode: 'employer' | 'candidate';
@@ -54,7 +55,7 @@ const INITIAL_EMPLOYER: EmployerForm = {
   email: '',
   phone: '',
   roleTitle: '',
-  department: 'Engineering',
+  department: 'Software',
   headcount: '1 hire',
   workMode: 'Hybrid',
   timeline: 'Within 4 weeks',
@@ -199,24 +200,40 @@ export function ContactSection({
 
             <div className="pt-6 border-t border-slate-300/80 space-y-5 text-sm">
               <div>
-                <p className="text-slate-500">New client mandates</p>
+                <p className="text-slate-500">Email</p>
                 <a
-                  href="mailto:hello@kestrelsearch.co"
+                  href={CONTACT_INFO.emailHref}
                   className="font-medium text-slate-900 hover:text-[#0f4c81] transition-colors mt-0.5 inline-block"
                 >
-                  hello@kestrelsearch.co
+                  {CONTACT_INFO.email}
                 </a>
               </div>
               <div>
-                <p className="text-slate-500">Desk offices</p>
-                <p className="font-medium text-slate-900 mt-0.5">
-                  London · Bengaluru · Remote Global
-                </p>
+                <p className="text-slate-500">Phone & WhatsApp</p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-0.5">
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="font-medium text-slate-900 hover:text-[#0f4c81] transition-colors tabular-nums"
+                  >
+                    {CONTACT_INFO.phoneDisplay}
+                  </a>
+                  <a
+                    href={CONTACT_INFO.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-[#0f4c81] hover:text-[#0b3a63] underline underline-offset-4 transition-colors"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                </div>
               </div>
               <div>
-                <p className="text-slate-500">Phone</p>
-                <p className="font-medium text-slate-900 mt-0.5 tabular-nums">
-                  +44 20 7946 0821
+                <p className="text-slate-500">Base & Hiring Coverage</p>
+                <p className="font-medium text-slate-900 mt-0.5">
+                  {CONTACT_INFO.location}
+                </p>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  {CONTACT_INFO.coverage}
                 </p>
               </div>
             </div>
@@ -416,10 +433,10 @@ export function ContactSection({
                       }
                       className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md focus:border-[#0f4c81]"
                     >
-                      <option value="Engineering">Engineering</option>
-                      <option value="Finance">Finance</option>
-                      <option value="Operations">Operations</option>
-                      <option value="Commercial">Commercial</option>
+                      <option value="Software">Software</option>
+                      <option value="Data & AI">Data & AI</option>
+                      <option value="Cloud & DevOps">Cloud & DevOps</option>
+                      <option value="QA & Product">QA & Product</option>
                     </select>
                   </div>
                 </div>
@@ -487,7 +504,7 @@ export function ContactSection({
                     type="text"
                     value={employer.budgetRange}
                     onChange={(e) => setEmployer({ ...employer, budgetRange: e.target.value })}
-                    placeholder="e.g. £90,000 – £110,000 or ₹28L – ₹36L"
+                    placeholder="e.g. ₹14L – ₹22L PA or ₹24L – ₹36L PA"
                     className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md focus:border-[#0f4c81]"
                   />
                 </div>
@@ -570,7 +587,7 @@ export function ContactSection({
                       type="tel"
                       value={candidate.phone}
                       onChange={(e) => setCandidate({ ...candidate, phone: e.target.value })}
-                      placeholder="+44 7700 900188"
+                      placeholder="+91 98765 43210"
                       className={`w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border rounded-md ${
                         errors.phone ? 'border-red-500' : 'border-slate-300 focus:border-[#0f4c81]'
                       }`}
@@ -587,7 +604,7 @@ export function ContactSection({
                       type="text"
                       value={candidate.location}
                       onChange={(e) => setCandidate({ ...candidate, location: e.target.value })}
-                      placeholder="Manchester, UK"
+                      placeholder="Bengaluru, Karnataka"
                       className={`w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border rounded-md ${
                         errors.location
                           ? 'border-red-500'
