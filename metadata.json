@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel Search",
+  "description": "Recruitment and executive search consultancy connecting growing companies with vetted candidates across engineering, finance, operations, and leadership.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
