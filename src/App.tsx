@@ -71,22 +71,26 @@ export default function App() {
                 Based in Ramgarh Cantt, Jharkhand, recruiting IT talent remotely across India.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => scrollToContact('Employer')}
-                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white bg-[#0f3d73] hover:bg-[#0a2d54] rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
-                >
-                  Hire Talent
-                </button>
+              <div className="pt-2 space-y-3">
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => scrollToContact('Employer')}
+                    className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white bg-[#0f3d73] hover:bg-[#0a2d54] rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
+                  >
+                    Hire Talent
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => scrollToContact('Candidate')}
-                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#0f3d73] bg-white border border-[#0f3d73] hover:bg-[#f8fafc] rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
-                >
-                  Send Resume
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToContact('Candidate')}
+                    className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#0f3d73] bg-white border border-[#0f3d73] hover:bg-[#f8fafc] rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
+                  >
+                    Send Resume
+                  </button>
+                </div>
+
+                <p className="text-sm text-slate-600">We never charge candidates.</p>
               </div>
             </div>
           </div>

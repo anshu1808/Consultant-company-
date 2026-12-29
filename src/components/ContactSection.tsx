@@ -207,8 +207,9 @@ export function ContactSection({ role, onRoleChange }: ContactSectionProps) {
                   className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0f3d73] focus:ring-[#0f3d73]"
                 />
                 <span className="text-xs leading-relaxed text-slate-600">
-                  I agree that TechNiyukti may contact me via phone, WhatsApp, or email regarding
-                  this inquiry.
+                  I agree that TechNiyukti may contact me and keep my details and resume for up to
+                  12 months for recruitment. My profile will be shared with an employer only with my
+                  permission.
                 </span>
               </label>
 

@@ -64,8 +64,9 @@ export function Footer() {
                 form prepares a message in WhatsApp so you choose what to send directly to us.
               </p>
               <p>
-                Any resume or hiring information you share via WhatsApp, phone, or email is used
-                solely to respond to your recruitment inquiry and is never sold to third parties.
+                Any details and resume you share via WhatsApp, phone, or email may be kept by
+                TechNiyukti for up to 12 months for recruitment purposes and are never sold to third
+                parties. Your profile will be shared with an employer only with your permission.
               </p>
               <p>
                 We never charge candidates any fee at any stage of the recruitment process.
